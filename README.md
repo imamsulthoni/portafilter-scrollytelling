@@ -124,3 +124,6 @@ of using `position.y`.
 Model designed in SolidCraft (`~/Documents/SolidCraft/portafilter.sc`). The GLB is
 post-processed so every part is a named node with its own pivot. CAD is exposed at
 `public/models/portafilter.step` and the mesh at `public/models/portafilter.glb`.
+
+3D assets were created in SolidCraft using an MCP-connected AI workflow powered
+by DeepSeek V4.1 Flash 1017.
