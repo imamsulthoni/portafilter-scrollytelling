@@ -95,9 +95,21 @@ function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.24em] text-mute">
-          <span className="hidden sm:inline">Precision espresso tooling</span>
-          <span className="h-1 w-1 rounded-full bg-amber" aria-hidden />
+        <div className="flex items-center gap-4">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.24em] text-mute sm:inline">
+            Precision espresso tooling
+          </span>
+          <a
+            href="https://github.com/imamsulthoni/portafilter-scrollytelling"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View source on GitHub"
+            className="text-mute transition-colors hover:text-silver"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.75 2.02 3.86 1.54.1-.73.4-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.23-5.1 5.5.4.35.75 1.02.75 2.06V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+            </svg>
+          </a>
         </div>
       </div>
     </header>
