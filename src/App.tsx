@@ -1,5 +1,5 @@
-import FullmoonLanding from "./components/fullmoon/FullmoonLanding";
+import PortafilterLanding from "./components/portafilter/PortafilterLanding";
 
 export default function App() {
-  return <FullmoonLanding />;
+  return <PortafilterLanding />;
 }

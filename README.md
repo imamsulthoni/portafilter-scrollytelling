@@ -2,6 +2,8 @@
 
 An interactive product story for a 58 mm bottomless espresso portafilter.
 
+Live site: https://portafilter-scrollytelling.pages.dev/
+
 ![Exploded view of the portafilter](public/portafilter-exploded.png)
 
 ## Run locally
@@ -19,9 +21,7 @@ pnpm build
 
 ## Deploy
 
-Deploy to Cloudflare Pages with build command `pnpm build` and output directory
-`dist`. Or run with Docker using `docker compose up --build` and open
-http://localhost:8080.
+Run with Docker using `docker compose up --build` and open http://localhost:8080.
 
 Downloadable CAD and mesh assets are in `public/models/`.
 
@@ -59,26 +59,14 @@ docker compose up --build
 Open http://localhost:8080. The image serves the production build with an
 unprivileged Nginx container.
 
-### Cloudflare Pages
-
-Connect this repository to Cloudflare Pages. The Wrangler config points to the
-static build output, and Pages build settings are:
-
-- Build command: `pnpm build`
-- Build output directory: `dist`
-- Node.js version: `22`
-
-Alternatively, build and deploy with Wrangler: `pnpm build && pnpm dlx wrangler
-pages deploy dist` (authenticate first with `pnpm dlx wrangler login`).
-
 ## Structure
 
 ```
 src/
   App.tsx
   index.css                      Tailwind theme + base styles
-  components/fullmoon/
-    FullmoonLanding.tsx          fixed Canvas, vignette, grain, page shell
+  components/portafilter/
+    PortafilterLanding.tsx       fixed Canvas, vignette, grain, page shell
     Scene.tsx                    Canvas, studio environment, silver/amber rim lights
     PortafilterRig.tsx           model, staggered explode/assemble, camera choreography,
                                idle float + cursor tilt and a cursor-following light

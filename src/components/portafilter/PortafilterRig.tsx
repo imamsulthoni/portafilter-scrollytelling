@@ -113,7 +113,7 @@ export function PortafilterRig() {
     const cap = root.getObjectByName("end_cap");
 
     if (!basket || !neck || !handle || !cap) {
-      console.warn("[Fullmoon] portafilter nodes missing from", MODEL_URL);
+      console.warn("[Portafilter] model nodes missing from", MODEL_URL);
     }
 
     const box = new THREE.Box3().setFromObject(root);

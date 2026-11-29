@@ -9,7 +9,7 @@ import {
   Spec,
 } from "./Sections";
 
-export default function FullmoonLanding() {
+export default function PortafilterLanding() {
   return (
     <div className="relative min-h-screen bg-ink text-silver">
       <div className="fixed inset-0 z-0">

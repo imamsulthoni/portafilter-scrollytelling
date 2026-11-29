@@ -34,7 +34,7 @@ class EnvironmentBoundary extends Component<
   }
 
   componentDidCatch(error: unknown) {
-    console.warn("[Fullmoon] studio environment unavailable", error);
+    console.warn("[Portafilter] studio environment unavailable", error);
   }
 
   render() {
@@ -56,7 +56,7 @@ function Lights() {
       (1 - smooth(range(progress, 0.78, 0.92)));
     const finale = smooth(range(progress, 0.78, 0.94));
 
-    // Lunar Silver dominates the hero, then hands over to Warm Amber.
+    // Silver dominates the hero, then hands over to warm amber.
     silver.current.intensity =
       lerp(lerp(3.2, 2.4, craft), 0.7, macro) + 0.5 * finale;
     amber.current.intensity =

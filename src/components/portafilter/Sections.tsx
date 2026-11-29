@@ -28,11 +28,11 @@ const NAV = [
   { index: "03", label: "Spec", href: "#spec" },
 ];
 
-function MoonGlyph({ className = "" }: { className?: string }) {
+function PortafilterGlyph({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={className}>
       <path
-        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+        d="M5 5h14l-1.5 8h-11L5 5Zm3 8v3m8-3v3m-8 0h8m-6 0v3h4v-3"
         stroke="currentColor"
         strokeWidth="1.2"
         strokeLinejoin="round"
@@ -74,7 +74,7 @@ function Header() {
           className="group flex items-center gap-3"
           aria-label="58 mm bottomless — back to top"
         >
-          <MoonGlyph className="h-4 w-4 text-silver transition-colors duration-300 group-hover:text-amber" />
+          <PortafilterGlyph className="h-4 w-4 text-silver transition-colors duration-300 group-hover:text-amber" />
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-silver">
             58 mm <span className="text-mute">/ bottomless</span>
           </span>
