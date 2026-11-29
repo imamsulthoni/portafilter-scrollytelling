@@ -1,4 +1,4 @@
-import Scene from "./Scene";
+import { lazy, Suspense, useEffect, useState } from "react";
 import SmoothScroll from "./SmoothScroll";
 import {
   Craft,
@@ -9,11 +9,24 @@ import {
   Spec,
 } from "./Sections";
 
+const Scene = lazy(() => import("./Scene"));
+
 export default function PortafilterLanding() {
+  const [sceneReady, setSceneReady] = useState(false);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setSceneReady(true), 250);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-ink text-silver">
       <div className="fixed inset-0 z-0">
-        <Scene />
+        {sceneReady && (
+          <Suspense fallback={null}>
+            <Scene />
+          </Suspense>
+        )}
       </div>
 
       <div

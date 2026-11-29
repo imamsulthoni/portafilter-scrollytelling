@@ -101,6 +101,7 @@ export function PortafilterRig() {
   const pointer = useRef({ x: 0, y: 0 });
   const spin = useRef(0);
   const intro = useRef(0);
+  const introOffset = useRef(0);
   const lookAt = useRef(new THREE.Vector3(0, 0.1, 0.02));
   const desiredTarget = useRef(new THREE.Vector3());
   const desiredPosition = useRef(new THREE.Vector3());
@@ -218,12 +219,12 @@ export function PortafilterRig() {
 
     /* ---------- choreography ------------------------------------------- */
 
-    // Entrance: rise + fade over ~0.9 s once the frame loop starts (the model
+    // Entrance: rise + fade over ~0.6 s once the frame loop starts (the model
     // only mounts after the HDR is ready, so this runs exactly on first show).
     if (intro.current < 1) {
-      intro.current = Math.min(1, intro.current + delta / 0.9);
+      intro.current = Math.min(1, intro.current + delta / 0.6);
       const e = smooth(intro.current);
-      idle.current.position.y += (1 - e) * 0.22;
+      introOffset.current = (1 - e) * 0.22;
       model.root.traverse((object) => {
         const mesh = object as THREE.Mesh;
         if (!mesh.isMesh) return;
@@ -292,7 +293,8 @@ export function PortafilterRig() {
     idle.current.position.y = lerp(
       idle.current.position.y,
       Math.sin(time * 0.7) * 0.014 * (1 - 0.5 * macro) +
-        pointer.current.y * 0.022 * tilt,
+        pointer.current.y * 0.022 * tilt +
+        introOffset.current,
       0.1,
     );
     idle.current.rotation.x = lerp(

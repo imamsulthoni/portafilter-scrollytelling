@@ -48,17 +48,6 @@ pnpm build      # typecheck + production build
 pnpm preview
 ```
 
-## Deploy
-
-### Docker
-
-```bash
-docker compose up --build
-```
-
-Open http://localhost:8080. The image serves the production build with an
-unprivileged Nginx container.
-
 ## Structure
 
 ```
