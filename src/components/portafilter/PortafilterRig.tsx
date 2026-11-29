@@ -100,6 +100,7 @@ export function PortafilterRig() {
 
   const pointer = useRef({ x: 0, y: 0 });
   const spin = useRef(0);
+  const intro = useRef(0);
   const lookAt = useRef(new THREE.Vector3(0, 0.1, 0.02));
   const desiredTarget = useRef(new THREE.Vector3());
   const desiredPosition = useRef(new THREE.Vector3());
@@ -216,6 +217,27 @@ export function PortafilterRig() {
     const aspect = state.size.width / Math.max(1, state.size.height);
 
     /* ---------- choreography ------------------------------------------- */
+
+    // Entrance: rise + fade over ~0.9 s once the frame loop starts (the model
+    // only mounts after the HDR is ready, so this runs exactly on first show).
+    if (intro.current < 1) {
+      intro.current = Math.min(1, intro.current + delta / 0.9);
+      const e = smooth(intro.current);
+      idle.current.position.y += (1 - e) * 0.22;
+      model.root.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const materials = Array.isArray(mesh.material)
+          ? mesh.material
+          : [mesh.material];
+        for (const material of materials) {
+          if (!material.transparent) {
+            material.transparent = true;
+          }
+          material.opacity = e;
+        }
+      });
+    }
 
     // Hero: slide right as the first section leaves.
     const slideIn = smooth(range(progress, 0.03, 0.2));

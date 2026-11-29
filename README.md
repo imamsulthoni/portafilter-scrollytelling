@@ -115,3 +115,7 @@ post-processed so every part is a named node with its own pivot. CAD is exposed 
 
 3D assets were created in SolidCraft using an MCP-connected AI workflow powered
 by DeepSeek V4.1 Flash 1017.
+
+Studio HDRI (`public/hdri/studio_small_1k.hdr`) is from
+[Poly Haven](https://polyhaven.com/a/studio_small_03), licensed
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).

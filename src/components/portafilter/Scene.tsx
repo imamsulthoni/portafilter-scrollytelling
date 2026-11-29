@@ -99,15 +99,18 @@ export default function Scene() {
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       style={{ pointerEvents: "none" }}
     >
+      {/* One gate: the model renders only after the local HDR has loaded, so
+          the metal never shows without its reflections. */}
       <EnvironmentBoundary>
         <Suspense fallback={null}>
-          <Environment preset="studio" environmentIntensity={0.4} />
+          <Environment
+            files="/hdri/studio_small_1k.hdr"
+            environmentIntensity={0.4}
+          />
+          <Lights />
+          <PortafilterRig />
         </Suspense>
       </EnvironmentBoundary>
-      <Suspense fallback={null}>
-        <Lights />
-        <PortafilterRig />
-      </Suspense>
     </Canvas>
   );
 }
