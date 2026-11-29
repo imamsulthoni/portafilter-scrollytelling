@@ -286,29 +286,29 @@ export function PortafilterRig() {
 
     idle.current.position.x = lerp(
       idle.current.position.x,
-      pointer.current.x * 0.022 * tilt,
-      0.06,
+      pointer.current.x * 0.035 * tilt,
+      0.1,
     );
     idle.current.position.y = lerp(
       idle.current.position.y,
       Math.sin(time * 0.7) * 0.014 * (1 - 0.5 * macro) +
-        pointer.current.y * 0.014 * tilt,
-      0.06,
+        pointer.current.y * 0.022 * tilt,
+      0.1,
     );
     idle.current.rotation.x = lerp(
       idle.current.rotation.x,
-      pointer.current.y * 0.16 * tilt,
-      0.055,
+      pointer.current.y * 0.24 * tilt,
+      0.1,
     );
     idle.current.rotation.z = lerp(
       idle.current.rotation.z,
-      -pointer.current.x * 0.16 * tilt,
-      0.055,
+      -pointer.current.x * 0.24 * tilt,
+      0.1,
     );
     idle.current.rotation.y = lerp(
       idle.current.rotation.y,
-      pointer.current.x * 0.07 + Math.sin(time * 0.35) * 0.015,
-      0.04,
+      pointer.current.x * 0.1 + Math.sin(time * 0.35) * 0.015,
+      0.08,
     );
 
     // A soft light that rides with the cursor, so the brushed steel answers it.
@@ -321,7 +321,7 @@ export function PortafilterRig() {
       .applyMatrix4(camera.matrixWorld);
     cursorLight.current.intensity = lerp(
       cursorLight.current.intensity,
-      4.2 * (1 - 0.72 * macro),
+      4.6 * (1 - 0.72 * macro),
       0.08,
     );
 
